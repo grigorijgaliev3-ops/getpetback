@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GET PET BACK - Профиль</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; color: #495057; }
+        .navbar { background-color: #ffffff !important; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .bg-primary { background-color: #3498db !important; }
+        .text-primary { color: #3498db !important; }
+        .card-profile { 
+            background: #ffffff;
+            border-radius: 15px; 
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .form-control, .form-select {
+            background-color: #ffffff; 
+            border: 1px solid #ced4da; 
+            color: #495057;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff; 
+            border-color: #3498db; 
+            color: #495057;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+        .btn-primary { background-color: #3498db; border-color: #3498db; }
+        .btn-outline-primary { border-color: #3498db; color: #3498db; }
+        .btn-outline-primary:hover { background-color: #3498db; color: white; }
+        .input-group-text { background-color: #ffffff; border: 1px solid #ced4da; color: #3498db; }
+        .nav-link-custom {
+            color: #495057 !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link-custom:hover {
+            color: #3498db !important;
+        }
+        .nav-link-custom.active {
+            color: #3498db !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="лого.avif" class="w-25 rounded-3" alt="GET PET BACK">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="profile.html">Личный кабинет</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="registration.html">Регистрация</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="add_pet.html">Добавить объявление</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="search.html">Поиск</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Search">
+                    <button class="btn btn-primary" type="submit">Поиск</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div id="profileContent">
+        <!-- Контент будет подгружаться через JavaScript -->
+    </div>
+
+    <footer class="bg-light-secondary mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">GET PET BACK © Copyright, 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Проверяем авторизацию
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        let userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        
+        const profileContent = document.getElementById('profileContent');
+        
+        // Функция для сохранения данных
+        function saveUserData() {
+            localStorage.setItem('userData', JSON.stringify(userData));
+        }
+        
+        // Функция для редактирования поля
+        function editField(fieldName, currentValue) {
+            const newValue = prompt(`Введите новый ${fieldName === 'email' ? 'email' : 'телефон'}:`, currentValue);
+            if (newValue && newValue !== currentValue) {
+                userData[fieldName] = newValue;
+                saveUserData();
+                location.reload(); // Перезагружаем страницу для обновления данных
+            }
+        }
+        
+        // Функция выхода
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userData');
+            window.location.href = 'profile.html';
+        }
+        
+        if (isLoggedIn && userData.name) {
+            // Показываем профиль авторизованного пользователя
+            profileContent.innerHTML = `
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card-profile p-4 text-center">
+                                <div class="mb-3">
+                                    <i class="bi bi-person-circle display-1 text-primary"></i>
+                                </div>
+                                <h4 class="text-primary">${userData.name}</h4>
+                                
+                                <div class="mb-3">
+                                    <p class="mb-1">
+                                        <i class="bi bi-envelope me-2"></i>${userData.email || 'Не указан'}
+                                        <button class="btn btn-sm btn-outline-primary ms-2" onclick="editField('email', '${userData.email || ''}')">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <p class="mb-1">
+                                        <i class="bi bi-phone me-2"></i>${userData.phone || 'Не указан'}
+                                        <button class="btn btn-sm btn-outline-primary ms-2" onclick="editField('phone', '${userData.phone || ''}')">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                    </p>
+                                </div>
+                                
+                                <button class="btn btn-primary w-100 mb-2" onclick="logout()">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Выйти
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <div class="card-profile p-4 mb-4">
+                                <h4 class="text-primary mb-4">Мои объявления</h4>
+                                <div class="text-center py-5">
+                                    <p>У вас пока нет объявлений</p>
+                                    <a href="add_pet.html" class="btn btn-primary">
+                                        <i class="bi bi-plus-circle me-2"></i>Добавить первое объявление
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="card-profile p-4">
+                                <h4 class="text-primary mb-4">Статистика</h4>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h5 class="text-primary">0</h5>
+                                        <small>Активных объявлений</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h5 class="text-primary">0</h5>
+                                        <small>Найдено животных</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h5 class="text-primary">0</h5>
+                                        <small>Помощь оказана</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            // Показываем страницу для неавторизованных
+            profileContent.innerHTML = `
+                <div class="container mt-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card-profile p-5 text-center">
+                                <div class="mb-4">
+                                    <i class="bi bi-person-x display-1 text-primary"></i>
+                                </div>
+                                <h2 class="text-primary mb-3">Похоже, вы не авторизованы</h2>
+                                <p class="mb-4">Для доступа к личному кабинету необходимо войти в систему или зарегистрироваться</p>
+                                <div class="d-grid gap-3 d-md-flex justify-content-center">
+                                    <a href="registration.html" class="btn btn-primary px-4">
+                                        <i class="bi bi-person-plus me-2"></i>Регистрация
+                                    </a>
+                                    <a href="login.html" class="btn btn-outline-primary px-4">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>Вход
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

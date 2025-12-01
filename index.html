@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GET PET BACK</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-light-custom {
+            background-color: #f8f9fa;
+        }
+        .bg-light-secondary {
+            background-color: #e9ecef;
+        }
+        .bg-primary-custom {
+            background-color: #3498db;
+        }
+        .bg-primary-light {
+            background-color: #5faee3;
+        }
+        .text-primary-custom {
+            color: #3498db;
+        }
+        .border-primary-custom {
+            border-color: #3498db !important;
+        }
+        .card-animal {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .card-animal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .carousel-custom {
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-primary-custom {
+            background: #3498db;
+            border: none;
+            border-radius: 8px;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .nav-link-custom {
+            color: #495057 !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link-custom:hover {
+            color: #3498db !important;
+        }
+        .nav-link-custom.active {
+            color: #3498db !important;
+            font-weight: bold;
+        }
+        .form-control, .form-select {
+            background-color: #ffffff !important;
+            border: 1px solid #ced4da !important;
+            color: #495057 !important;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff !important;
+            border-color: #3498db !important;
+            color: #495057 !important;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25) !important;
+        }
+    </style>
+</head>
+<body class="bg-light-custom text-dark">
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="лого.avif" class="w-25 rounded-3" alt="GET PET BACK">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" aria-current="page" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="profile.html">Личный кабинет</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="registration.html">Регистрация</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="add_pet.html">Добавить объявление</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="search.html">Поиск по объявлениям</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" list="pets" placeholder="Поиск" aria-label="Search">
+                    <button class="btn btn-primary-custom" type="submit">Поиск</button>
+                    <datalist id="pets">
+                        <option value="Кошка">
+                        <option value="Собака">
+                        <option value="Корова">
+                        <option value="Крокодил">
+                        <option value="Сова">
+                    </datalist>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main style="min-height: 70vh;">
+    <h2 class="text-center text-white bg-primary-custom m-2 p-3 rounded">Найденные животные</h2>
+    
+    <div id="carouselExampleIndicators" class="carousel slide m-auto carousel-custom w-75 p-4" data-bs-ride="carousel" style="min-height: 400px;">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active text-center">
+                <img src="собака.png" class="d-block rounded-3 mx-auto" alt="Собака" style="width: 300px; height: 200px; object-fit: cover;">
+                <h2 class="text-primary-custom mt-3">Найдена собака</h2>
+                <p class="w-75 mx-auto">Собака рыжая, была утеряна в красногвардейчком райне районе</p>
+            </div>
+            <div class="carousel-item text-center">
+                <img src="мышь.jfif" class="d-block rounded-3 mx-auto" alt="Мышь" style="width: 300px; height: 200px; object-fit: cover;">
+                <h2 class="text-primary-custom mt-3">Найдена мышь</h2>
+                <p class="w-75 mx-auto">Мышь серая, была утеряна в центральном районе</p>
+            </div>
+            <div class="carousel-item text-center">
+                <img src="горила.jpg" class="d-block rounded-3 mx-auto" alt="Горилла" style="width: 300px; height: 200px; object-fit: cover;">
+                <h2 class="text-primary-custom mt-3">Найдена горилла</h2>
+                <p class="w-75 mx-auto">Горилла, была утеряна в красногвардейчком райне районе</p>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Предыдущий</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Следующий</span>
+        </button>
+    </div>
+
+    <h2 class="text-center text-white bg-primary-custom m-2 p-3 rounded">Карточки найденных животных</h2>
+    
+    <div class="d-flex flex-row flex-wrap justify-content-center">
+        <div class="card-animal m-3 p-4" style="min-width: 300px; width: 45%;">
+            <div class="text-center mb-3">
+                <img src="кошка.jfif" class="rounded-3 w-75" alt="рисунок животного" style="height: 200px; object-fit: cover;">
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">ID:</div>
+                <div class="col-6">14</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Вид животного:</div>
+                <div class="col-6">Кошка</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Описание:</div>
+                <div class="col-6">Потерялась кошка, пушистая, серая. Любит играть, ласковая.</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Номер чипа:</div>
+                <div class="col-6">ca-001-spb</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Район:</div>
+                <div class="col-6">Василиостровский</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Дата:</div>
+                <div class="col-6">24-03-2025</div>
+            </div>
+        </div>
+
+        <div class="card-animal m-3 p-4" style="min-width: 300px; width: 45%;">
+            <div class="text-center mb-3">
+                <img src="коза.jfif" class="rounded-3 w-75" alt="рисунок животного" style="height: 200px; object-fit: cover;">
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">ID:</div>
+                <div class="col-6">18</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Вид животного:</div>
+                <div class="col-6">Коза</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Описание:</div>
+                <div class="col-6">Потерялась коза, последний раз видели в здании Московского вокзала г. Санкт-Петербург. Коза белая, пуховая.</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Номер чипа:</div>
+                <div class="col-6">go-011-spb</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Район:</div>
+                <div class="col-6">Центральный</div>
+            </div>
+            
+            <div class="row mb-2">
+                <div class="col-6 text-primary-custom">Дата:</div>
+                <div class="col-6">14-03-2024</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="text-center text-white bg-primary-custom m-2 p-3 rounded">Подписка на новости</h2>
+    
+    <form class="w-50 m-auto p-4 card-animal" style="min-width: 300px;">
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label text-primary-custom">Введите адрес электронной почты</label>
+            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <div id="emailHelp" class="form-text text-muted">Мы никогда не делимся Вашими e-mail ни с кем.</div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom w-100">Подписаться</button>
+    </form>
+</main>
+
+<footer class="bg-light-secondary mt-4">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="text-primary-custom mb-1">GET PET BACK © Copyright, 2025</p>
+                <p class="text-muted">Все права защищены</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <p class="text-primary-custom">Помогаем воссоединить питомцев с их хозяевами</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

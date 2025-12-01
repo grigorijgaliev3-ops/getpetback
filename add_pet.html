@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GET PET BACK - Добавить объявление</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .bg-light-custom { background-color: #f8f9fa; }
+        .bg-light-secondary { background-color: #e9ecef; }
+        .bg-primary-custom { background-color: #3498db; }
+        .text-primary-custom { color: #3498db; }
+        .border-primary-custom { border-color: #3498db !important; }
+        .form-dark { 
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-primary-custom {
+            background: #3498db;
+            border: none;
+            border-radius: 8px;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: #2980b9;
+        }
+        .nav-link-custom {
+            color: #495057 !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link-custom:hover {
+            color: #3498db !important;
+        }
+        .nav-link-custom.active {
+            color: #3498db !important;
+            font-weight: bold;
+        }
+        .form-control, .form-select, .form-textarea {
+            background-color: #ffffff !important;
+            border: 1px solid #ced4da !important;
+            color: #495057 !important;
+        }
+        .form-control:focus, .form-select:focus, .form-textarea:focus {
+            background-color: #ffffff !important;
+            border-color: #3498db !important;
+            color: #495057 !important;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25) !important;
+        }
+        .input-group-text {
+            background-color: #ffffff !important;
+            border: 1px solid #ced4da !important;
+            color: #3498db !important;
+        }
+        .form-check-input:checked {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+    </style>
+</head>
+<body class="bg-light-custom text-dark">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="лого.avif" class="w-25 rounded-3" alt="GET PET BACK">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="profile.html">Личный кабинет</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="registration.html">Регистрация</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="add_pet.html">Добавить объявление</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="search.html">Поиск по объявлениям</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Search">
+                    <button class="btn btn-primary-custom" type="submit">Поиск</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="text-center text-white bg-primary-custom m-2 p-3 rounded">Добавить новое объявление</h2>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="form-dark p-4">
+                    <form id="addPetForm">
+                        <div class="mb-3">
+                            <label class="form-label">Тип объявления</label>
+                            <select class="form-select" required>
+                                <option value="" selected disabled>Выберите тип объявления</option>
+                                <option value="lost">Потерял животное</option>
+                                <option value="found">Нашел животное</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Вид животного</label>
+                            <input type="text" class="form-control" placeholder="Например: собака, кошка, попугай" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Порода</label>
+                            <input type="text" class="form-control" placeholder="Порода животного (если известна)">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Кличка</label>
+                            <input type="text" class="form-control" placeholder="Кличка животного">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Описание</label>
+                            <textarea class="form-control" rows="4" placeholder="Опишите животное: окрас, размер, особые приметы, характер..." required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Район</label>
+                            <input type="text" class="form-control" placeholder="Район, где потеряно/найдено животное" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Адрес</label>
+                            <input type="text" class="form-control" placeholder="Улица, дом (примерно)">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Дата</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Контактный телефон</label>
+                            <input type="tel" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Дополнительный контакт</label>
+                            <input type="text" class="form-control" placeholder="Email или другой телефон">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Фотография животного</label>
+                            <input type="file" class="form-control" accept="image/*">
+                            <div class="form-text">Максимальный размер файла: 5MB</div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeRules" required>
+                            <label class="form-check-label" for="agreeRules">
+                                Я подтверждаю достоверность указанной информации
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-custom py-2">Разместить объявление</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light-secondary mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">GET PET BACK © Copyright, 2025</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('addPetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Объявление успешно добавлено! После модерации оно появится в поиске.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

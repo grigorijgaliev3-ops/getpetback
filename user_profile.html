@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GET PET BACK - Мой профиль</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-light-custom { background-color: #f8f9fa; }
+        .bg-light-secondary { background-color: #e9ecef; }
+        .bg-primary-custom { background-color: #3498db; }
+        .text-primary-custom { color: #3498db; }
+        .card-profile { 
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-primary-custom {
+            background: #3498db;
+            border: none;
+            border-radius: 8px;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: #2980b9;
+        }
+        .nav-link-custom {
+            color: #495057 !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link-custom:hover {
+            color: #3498db !important;
+        }
+        .nav-link-custom.active {
+            color: #3498db !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light-custom text-dark">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="лого.avif" class="w-25 rounded-3" alt="GET PET BACK">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom active" href="profile.html">Личный кабинет</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="registration.html">Регистрация</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="add_pet.html">Добавить объявление</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="search.html">Поиск</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Search">
+                    <button class="btn btn-primary-custom" type="submit">Поиск</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card-profile p-4 text-center">
+                    <!-- МЕСТО ДЛЯ АВАТАРА ПОЛЬЗОВАТЕЛЯ -->
+                    <img src="images/user-avatar.jpg" class="rounded-circle w-50 mx-auto mb-3" alt="Аватар пользователя">
+                    <h4 class="text-primary-custom">Иван Иванов</h4>
+                    <p class="text-muted">ivan@example.com</p>
+                    <p class="text-muted">+7 (999) 123-45-67</p>
+                    <button class="btn btn-primary-custom w-100 mb-2">Редактировать профиль</button>
+                    <button class="btn btn-outline-primary w-100">Сменить пароль</button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card-profile p-4">
+                    <h4 class="text-primary-custom mb-4">Мои объявления</h4>
+                    <div class="text-center py-5">
+                        <p class="text-muted">У вас пока нет объявлений</p>
+                        <a href="add_pet.html" class="btn btn-primary-custom">Добавить первое объявление</a>
+                    </div>
+                </div>
+                
+                <div class="card-profile p-4 mt-4">
+                    <h4 class="text-primary-custom mb-4">Статистика</h4>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h5 class="text-primary-custom">0</h5>
+                            <small class="text-muted">Активных объявлений</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-primary-custom">0</h5>
+                            <small class="text-muted">Найдено животных</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-primary-custom">0</h5>
+                            <small class="text-muted">Помощь оказана</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light-secondary mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">GET PET BACK © Copyright, 2025</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
